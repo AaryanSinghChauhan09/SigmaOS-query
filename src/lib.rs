@@ -34,7 +34,11 @@ pub struct PackageRecord {
 }
 
 impl PackageRecord {
-    pub fn new(name: impl Into<String>, version: impl Into<String>, description: impl Into<String>) -> Self {
+    pub fn new(
+        name: impl Into<String>,
+        version: impl Into<String>,
+        description: impl Into<String>,
+    ) -> Self {
         Self {
             name: name.into(),
             version: version.into(),
@@ -64,20 +68,24 @@ impl QueryEngine {
     }
 
     pub fn get_package(&self, name: &str) -> Result<&PackageRecord, QueryError> {
-        self.packages.get(name).ok_or_else(|| QueryError::PackageNotFound(name.to_string()))
+        self.packages
+            .get(name)
+            .ok_or_else(|| QueryError::PackageNotFound(name.to_string()))
     }
 
     pub fn search_by_name(&self, pattern: &str) -> Vec<&PackageRecord> {
         if pattern.trim().is_empty() {
             return Vec::new();
         }
-        self.packages.values()
+        self.packages
+            .values()
             .filter(|p| p.name.contains(pattern) || p.description.contains(pattern))
             .collect()
     }
 
     pub fn search_by_dependency(&self, dep: &str) -> Vec<&PackageRecord> {
-        self.packages.values()
+        self.packages
+            .values()
             .filter(|p| p.dependencies.iter().any(|d| d == dep))
             .collect()
     }
