@@ -3,6 +3,7 @@
 //! Provides search, filter, and retrieval over installed package records.
 //! Supports package name, description, version, and dependency queries. Dependency-free.
 
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::fmt;
 
@@ -11,6 +12,7 @@ use std::fmt;
 pub enum QueryError {
     EmptyQuery,
     PackageNotFound(String),
+    Io(String),
 }
 
 impl fmt::Display for QueryError {
@@ -18,6 +20,7 @@ impl fmt::Display for QueryError {
         match self {
             Self::EmptyQuery => write!(f, "query must not be empty"),
             Self::PackageNotFound(n) => write!(f, "package not found: {n}"),
+            Self::Io(m) => write!(f, "io error: {m}"),
         }
     }
 }
@@ -25,7 +28,7 @@ impl fmt::Display for QueryError {
 impl std::error::Error for QueryError {}
 
 /// Package metadata record.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PackageRecord {
     pub name: String,
     pub version: String,
@@ -53,7 +56,7 @@ impl PackageRecord {
 }
 
 /// Query engine over package records.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct QueryEngine {
     packages: HashMap<String, PackageRecord>,
 }
@@ -96,6 +99,18 @@ impl QueryEngine {
 
     pub fn count(&self) -> usize {
         self.packages.len()
+    }
+
+    /// Persist engine state as JSON.
+    pub fn save_to(&self, path: impl AsRef<std::path::Path>) -> Result<(), QueryError> {
+        let data = serde_json::to_string_pretty(self).map_err(|e| QueryError::Io(e.to_string()))?;
+        std::fs::write(path, data).map_err(|e| QueryError::Io(e.to_string()))
+    }
+
+    /// Load persisted state.
+    pub fn load_from(path: impl AsRef<std::path::Path>) -> Result<Self, QueryError> {
+        let data = std::fs::read_to_string(path).map_err(|e| QueryError::Io(e.to_string()))?;
+        serde_json::from_str(&data).map_err(|e| QueryError::Io(e.to_string()))
     }
 }
 
