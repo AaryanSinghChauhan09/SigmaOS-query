@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-query — package database CLI.
 //!
 //! Commands (state at --file PATH or $XDG_DATA_HOME/sigmaos/packages.json):

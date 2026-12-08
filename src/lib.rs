@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! Query engine for SigmaOS package metadata.
 //!
 //! Provides search, filter, and retrieval over installed package records.
