@@ -1,6 +1,6 @@
 ---
 name: sigmaos-query-maintenance
-description: Maintain SigmaOS-query (system): Package metadata query engine with name, description, and dependency search
+description: "Maintain SigmaOS-query (system): Package metadata query engine with name, description, and dependency search"
 ---
 
 # SigmaOS-query Maintenance & Parity Skill
