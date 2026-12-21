@@ -4,7 +4,7 @@ Package metadata query engine with name, description, and dependency search
 
 ## Overview
 
-`SigmaOS-query` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-query` — Package metadata query engine with name, description, and dependency search. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
