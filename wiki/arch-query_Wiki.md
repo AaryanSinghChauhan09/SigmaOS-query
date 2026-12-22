@@ -4,7 +4,7 @@ Package metadata query engine with name, description, and dependency search
 
 ## Component contract
 
-- **Provides:** package-query, metadata-search
+- **Provides:** `package-query`, `metadata-search`
 - **Maturity:** Implemented
 - **Language:** rust
 
