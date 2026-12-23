@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "Package metadata query engine with name, description, and dependency search"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
